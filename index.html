@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bloom Into 2027</title>
+<meta name="claude:search" content="A pastel flower-garden New Year 2027 greeting. Bloom a flower, scratch a card, plant a garden, pluck petals, tie a bouquet and unfold a letter.">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Quicksand:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#ffced6;--blush:#fff5f5;--butter:#fefdcb;--rose:#e98f9f;--deep:#a83f5c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--blush)}
+body{font:500 16px/1.6 Quicksand,sans-serif;color:var(--deep);overflow-x:hidden}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:50px 20px;text-align:center;position:relative;overflow:hidden;background:var(--blush)}
+.p{background:var(--pink)}.y{background:var(--butter)}
+h1,h2{font:400 clamp(34px,10vw,66px)/1.1 Forum,serif;text-transform:uppercase;max-width:14ch}
+button{font:700 16px Quicksand,sans-serif;background:var(--rose);color:#fffdd0;border:0;border-radius:40px;padding:12px 24px;box-shadow:0 5px 0 #c96a7d;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:none}button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+svg{overflow:visible}
+.bare{background:none;box-shadow:none;padding:0;color:inherit}
+#bud g{transform-origin:50px 50px;transform:scale(.3) rotate(-90deg);transition:transform 1.4s cubic-bezier(.2,1.5,.4,1)}
+#bud.open g{transform:none}
+.deco{position:absolute;pointer-events:none;fill:none;stroke-width:2.5;animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#card{position:relative;width:min(300px,86vw);height:200px;background:#fff;border-radius:18px;border:3px dashed var(--rose);display:grid;place-items:center;font:400 34px Forum,serif;padding:14px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:15px;cursor:grab}
+#soil{width:min(440px,100%);height:44vh;border-radius:24px;background:linear-gradient(#fff5f5 60%,#cfe0b4 60%);position:relative;overflow:hidden;border:3px solid var(--rose);cursor:pointer}
+#soil span{position:absolute;bottom:6%;width:3px;background:#8aa862;transform-origin:bottom;animation:grow .8s both}
+#soil span::after{content:"✿";position:absolute;top:-32px;left:-17px;font-size:40px;color:var(--c)}
+@keyframes grow{from{transform:scaleY(0)}}
+#daisy{width:280px;height:280px;position:relative}
+#daisy button{position:absolute;left:113px;top:10px;width:54px;height:120px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--rose);transform-origin:27px 130px;transform:rotate(var(--r));padding:0;transition:.9s}
+#daisy button.gone{opacity:0;transform:rotate(var(--r)) translateY(-220px) rotate(200deg);pointer-events:none}
+#daisy i{position:absolute;left:105px;top:105px;width:70px;height:70px;border-radius:50%;background:#f2c94c}
+.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:380px}
+.pick button{background:#fff;color:var(--deep)}.pick button.on{background:var(--deep);color:#fff}
+#vase{min-height:90px;font-size:62px;letter-spacing:-8px}
+#letter{width:min(440px,100%);font:600 23px/1.35 Caveat,cursive;text-align:left}
+.fold{background:#fffdfb;padding:0 22px;max-height:0;opacity:0;overflow:hidden;transform:rotateX(-90deg);transform-origin:top;transition:.9s;border-bottom:1px dashed var(--rose)}
+.fold.on{max-height:420px;opacity:1;transform:none;padding:18px 22px}
+.drop{position:fixed;top:-40px;z-index:9;pointer-events:none;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(500deg)}}
+section>:not(.deco){position:relative;z-index:1}
+</style></head><body>
+<section class="p"><h1 id="t">Goodbye, 2026</h1><button class="bare" id="bud" aria-label="Bloom the flower"><svg width="220" height="220" viewBox="0 0 100 100"><g fill="#fefdcb"></g><circle cx="50" cy="50" r="13" fill="#e98f9f"/></svg></button><p id="h">Tap the flower to start the New Year countdown.</p></section>
+<section id="s1"><h2>Your word for the New Year</h2><div id="card"><span id="word"></span><canvas width="300" height="200"></canvas></div><p>Scratch the card with your finger.</p></section>
+<section><h2>Plant your New Year resolutions</h2><div id="soil" role="button" tabindex="0" aria-label="Plant a flower"></div><p id="g">Tap the garden 7 times, one resolution each.</p></section>
+<section class="y"><h2>New Year wishes, petal by petal</h2><div id="daisy"><i></i></div><p id="w">Pluck a petal to open a wish for 2027.</p></section>
+<section><h2>A bouquet to welcome 2027</h2><p>Choose three things you want more of this year.</p><div class="pick"></div><div id="vase"></div><p id="m" aria-live="polite"></p></section>
+<section class="p"><h2>A New Year letter for you</h2><button id="un">Unfold 💌</button><div id="letter">
+<div class="fold">Dear you,<br><br>Happy New Year! Last night closed one chapter, and this morning gives you 365 clean pages. Some flowers bloom early, some take their time. Neither one is late.</div>
+<div class="fold">You made it through 2026, even the parts you never talked about. I hope 2027 gives you softer soil, warmer mornings, and people who water you back.</div>
+<div class="fold">May your New Year wishes come true one petal at a time.<br><br>Cheers to 2027 🥂<br>From someone who loves watching you bloom</div></div><button id="rain">Celebrate 2027 🎉</button></section>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const C=['#e98f9f','#f2b705','#8aa862','#ff7a9c','#b24a63'];
+const ring=(n,d,r)=>[...Array(n)].map((_,k)=>`<circle cx="${50+d*Math.cos(k*6.283/n)}" cy="${50+d*Math.sin(k*6.283/n)}" r="${r}"/>`).join('');
+$('#bud g').innerHTML=ring(8,29,15)+'<circle cx="50" cy="50" r="30"/>';
+all('section').forEach((s,i)=>{[[-12,6,150],[78,74,130],[82,12,46],[8,82,36]].forEach(([l,t,w],k)=>s.insertAdjacentHTML('afterbegin',`<svg class="deco" viewBox="0 0 100 100" width="${w}" height="${w}" style="left:${l}%;top:${t}%;stroke:${i%5==0?'#fffdd0':C[(i+k)%3]}">${ring(8,29,14)}</svg>`))});
+function shower(n=40){for(let k=0;k<n;k++){const d=document.createElement('div');d.className='drop';d.textContent=['🌸','🌷','🌼','✿'][k%4];d.style.cssText=`left:${Math.random()*100}%;font-size:${16+Math.random()*22}px;color:${C[k%5]};animation-delay:${Math.random()*2}s`;document.body.append(d);setTimeout(()=>d.remove(),6500)}}
+const next=el=>setTimeout(()=>el.closest('section').nextElementSibling?.scrollIntoView(),1600);
+$('#bud').onclick=e=>{const b=e.currentTarget;if(b.classList.contains('open'))return;b.classList.add('open');let k=3;const step=()=>{if(k){$('#t').textContent=k--;setTimeout(step,900)}else{$('#t').textContent='Happy New Year 2027!';$('#h').textContent='A fresh year just opened. Scroll down to celebrate it.';shower(60);next(b)}};step()};
+const words=['Courage','Joy','Peace','Abundance','Love','Growth','Freedom'];
+$('#word').textContent=words[Math.random()*words.length|0];
+const cv=$('canvas'),x=cv.getContext('2d');let down=false,done=false;
+x.fillStyle='#e98f9f';x.fillRect(0,0,300,200);x.fillStyle='#fffdd0';x.font='28px serif';x.textAlign='center';x.fillText('✿ scratch me ✿',150,108);x.globalCompositeOperation='destination-out';
+function scratch(e){if(!down||done)return;const r=cv.getBoundingClientRect();x.beginPath();x.arc((e.clientX-r.left)*300/r.width,(e.clientY-r.top)*200/r.height,24,0,7);x.fill();const d=x.getImageData(0,0,300,200).data;let c=0;for(let i=3;i<d.length;i+=64)if(!d[i])c++;if(c>d.length/64*.5){done=true;cv.remove();shower(20)}}
+cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);scratch(e)};cv.onpointermove=scratch;cv.onpointerup=()=>down=false;
+let planted=0;
+function plant(px){const f=document.createElement('span');f.style.cssText=`left:${px}%;height:${15+Math.random()*55}%;--c:${C[planted%5]}`;$('#soil').append(f);const goals=['Sleep earlier','Save a little more','Move my body','Learn something new','Be kinder to myself','Call the people I love','Finally start that dream'];if(planted<7)$('#g').textContent='Planted: '+goals[planted];if(++planted===7){$('#g').textContent='Seven resolutions planted. May 2027 help them grow.';shower(20)}}
+$('#soil').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();plant(e.detail?(e.clientX-r.left)/r.width*100:10+Math.random()*80)};
+$('#soil').onkeydown=e=>{if(e.key==='Enter')plant(10+Math.random()*80)};
+const wishes=['A heart that feels light','Good news on an ordinary day','Friends who show up','Money that stays a while','Deep, restful sleep','A brave first step','A trip worth remembering','Love that feels safe'];
+let plucked=0;
+wishes.forEach((t,k)=>{const b=document.createElement('button');b.style.setProperty('--r',k*45+'deg');b.setAttribute('aria-label','Petal '+(k+1));b.onclick=()=>{b.classList.add('gone');$('#w').textContent=t;if(++plucked===8){$('#w').textContent=t+'. All eight are yours.';shower(30)}};$('#daisy').prepend(b)});
+const B=[['🌹','love'],['🌻','joy'],['🌷','new beginnings'],['🪻','calm'],['🌼','friendship'],['🌺','adventure']];let sel=[];
+B.forEach(f=>{const b=document.createElement('button');b.textContent=f[0]+' '+f[1];b.setAttribute('aria-pressed','false');b.onclick=()=>{if(sel.includes(f))sel=sel.filter(v=>v!==f);else if(sel.length<3)sel.push(f);else return;const on=sel.includes(f);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('#vase').textContent=sel.map(v=>v[0]).join('')+(sel.length===3?'🎀':'');$('#m').textContent=sel.length===3?`Your 2027 bouquet: ${sel[0][1]}, ${sel[1][1]} and ${sel[2][1]}.`:'';if(sel.length===3)shower(15)};$('.pick').append(b)});
+let fold=0;
+$('#un').onclick=()=>{const f=all('.fold');if(fold<3){f[fold++].classList.add('on');$('#un').textContent=fold<3?'Unfold more':'Fold it back'}else{f.forEach(e=>e.classList.remove('on'));fold=0;$('#un').textContent='Unfold 💌'}};
+$('#rain').onclick=()=>{$('#rain').textContent='Happy New Year! 🥂';shower(120)};
+</script></body></html>
